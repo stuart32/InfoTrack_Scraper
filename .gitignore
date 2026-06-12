@@ -1,0 +1,28 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.DotSettings.user
+
+## Node / React
+node_modules/
+dist/
+build/
+.env
+.env.local
+
+## OS
+.DS_Store
+Thumbs.db
+
+## IDE
+.idea/
+.vscode/
+
+## Data (runtime JSON store — generated on first scrape, never committed)
+data/
+*.json.bak
