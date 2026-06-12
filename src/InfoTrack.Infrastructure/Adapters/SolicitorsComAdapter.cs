@@ -137,7 +137,7 @@ public partial class SolicitorsComAdapter : ISiteAdapter
             ProfileSlug = slug,
             Address = address,
             Postcode = postcode,
-            Phone = phone,
+            Phone = PhoneNormaliser.Normalise(phone),
             Website = website,
             Rating = rating,
             ReviewCount = reviewCount,
