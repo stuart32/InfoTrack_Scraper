@@ -1,0 +1,11 @@
+# Keep the build context small and avoid copying host build artifacts
+**/bin
+**/obj
+**/node_modules
+**/dist
+client/.vite
+data
+.git
+.vs
+.vscode
+*.user

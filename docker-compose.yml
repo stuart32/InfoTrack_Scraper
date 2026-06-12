@@ -1,0 +1,56 @@
+# Runs the whole app in isolated containers — proves a clean, out-of-the-box build.
+#   docker compose up --build
+#   API  → http://localhost:5001  (Swagger at /swagger)
+#   SPA  → http://localhost:5173
+#
+# Both images are defined inline below (no separate Dockerfiles). Only Docker is required —
+# no host .NET/Node install (needs Compose v2.17+ for build.dockerfile_inline). The JSON store
+# is ephemeral (lives inside the api container), so every `up` starts from an empty dataset.
+# .dockerignore still applies to the build context (keeps node_modules/bin/obj out).
+services:
+  api:
+    build:
+      context: .
+      dockerfile_inline: |
+        # Build stage: restore + publish the API on the .NET 8 SDK
+        FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+        WORKDIR /src
+        # Copy project files first so `restore` is cached unless they change
+        COPY src/InfoTrack.Core/InfoTrack.Core.csproj src/InfoTrack.Core/
+        COPY src/InfoTrack.Infrastructure/InfoTrack.Infrastructure.csproj src/InfoTrack.Infrastructure/
+        COPY src/InfoTrack.Api/InfoTrack.Api.csproj src/InfoTrack.Api/
+        RUN dotnet restore src/InfoTrack.Api/InfoTrack.Api.csproj
+        COPY src/ src/
+        RUN dotnet publish src/InfoTrack.Api/InfoTrack.Api.csproj -c Release -o /app/publish --no-restore
+
+        # Runtime stage: lean ASP.NET 8 image
+        FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+        WORKDIR /app
+        COPY --from=build /app/publish .
+        ENV ASPNETCORE_URLS=http://+:5001
+        ENV RunStore__FilePath=/app/data/runs.json
+        RUN mkdir -p /app/data
+        EXPOSE 5001
+        ENTRYPOINT ["dotnet", "InfoTrack.Api.dll"]
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  client:
+    build:
+      context: .
+      dockerfile_inline: |
+        # React + Vite client. Mirrors run.sh: installs deps and serves the dev server.
+        FROM node:22-alpine
+        WORKDIR /app
+        # Install deps first (cached unless the lockfile changes)
+        COPY client/package.json client/package-lock.json ./
+        RUN npm ci
+        COPY client/ .
+        EXPOSE 5173
+        CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
