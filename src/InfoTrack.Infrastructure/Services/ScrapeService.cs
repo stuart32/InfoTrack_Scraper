@@ -107,6 +107,9 @@ public class ScrapeService
         await _runRepository.SaveRunAsync(run, hashedListings);
         _logger.LogInformation("Scrape {RunId} saved: {TotalFound} listings (+{Added} new, ~{Changed} changed)",
             run.Id, run.TotalFound, run.AddedCount, run.ChangedCount);
+
+        // Firms and branches are derived on read. To persist them to a database instead,
+        // materialise them here once the run is saved and upsert via the firm repository.
         return new ScrapeResult(run.Id, WasUnchanged: false);
     }
 
