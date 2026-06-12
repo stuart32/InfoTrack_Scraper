@@ -95,6 +95,11 @@ client/                     React + Vite + TypeScript SPA
   each request, so the view is never stale and there's nothing to keep in sync. If we wanted to
   keep them over time (e.g. to track a firm's history), they could be persisted just as easily by
   materialising the derived view after each run.
+- **The lead score biases towards multi-branch firms.** It's `rating × log(1 + reviews) ×
+  branchCount`, with branch count as the base multiplier — so a firm with several offices ranks
+  above an equally-rated single-branch firm. That's deliberate: from a seller's point of view a
+  larger firm means more fee earners and more potential InfoTrack users, so it's likely the
+  higher-value target. Rating and reviews then refine the ordering.
 - **Cross-source matching is heuristic** (normalised name + postcode); firms whose names differ
   beyond punctuation/suffixes, or whose postcodes differ, may not merge.
 - **solicitors.com returns a rotating sample** of basic listings per request. Rather than
