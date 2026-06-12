@@ -12,17 +12,15 @@ public class ReportDeriverTests
     {
         var firms = new List<Firm>
         {
-            MakeFirm("a", "Firm A", "london", reviews: 5, isNew: true, contactable: true, sources: new[] { "solicitors.com" }),
-            MakeFirm("b", "Firm B", "london", reviews: 200, contactable: true, sources: new[] { "solicitors.com", "thesolicitordirectory.co.uk" }),
-            MakeFirm("c", "Firm C", "leeds", reviews: 0, contactable: false, sources: new[] { "thesolicitordirectory.co.uk" }),
+            MakeFirm("a", "Firm A", "london", reviews: 5, isNew: true, sources: new[] { "solicitors.com" }),
+            MakeFirm("b", "Firm B", "london", reviews: 200, sources: new[] { "solicitors.com", "thesolicitordirectory.co.uk" }),
+            MakeFirm("c", "Firm C", "leeds", reviews: 0, sources: new[] { "thesolicitordirectory.co.uk" }),
         };
 
         var report = _deriver.Derive(firms);
 
         Assert.Equal(3, report.TotalFirms);
         Assert.Equal(1, report.NewThisRun);
-        Assert.Equal(2, report.ContactableCount);
-        Assert.Equal(1, report.MultiSourceCount);
     }
 
     [Fact]
@@ -106,7 +104,7 @@ public class ReportDeriverTests
     private static Firm MakeFirm(
         string key, string name, string city,
         int reviews = 0, double? rating = null, bool isNew = false,
-        bool contactable = true, string[]? sources = null)
+        string[]? sources = null)
     {
         return new Firm
         {
@@ -119,9 +117,7 @@ public class ReportDeriverTests
             IsNew = isNew,
             TotalReviews = reviews,
             AverageRating = rating,
-            LeadScore = 0,
-            HasWebsite = false,
-            IsContactable = contactable
+            LeadScore = 0
         };
     }
 

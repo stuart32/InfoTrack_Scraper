@@ -362,37 +362,6 @@ public class FirmDeriverTests
         Assert.Equal("solicitors.com", firms[0].Sources[0]);
     }
 
-    // --- Sales signal tests ---
-
-    [Fact]
-    public void Derive_HasWebsite_And_Contactable_FromBranchData()
-    {
-        var listings = new List<ParsedListing>
-        {
-            MakeListing("big-firm", "Big Firm", "AB1 2CD", "london",
-                tier: "full", website: "http://big.example"),
-        };
-        var firm = _deriver.Derive(listings, MakeRun(new[] { "london" }))[0];
-
-        Assert.True(firm.HasWebsite);
-        Assert.True(firm.IsContactable);
-    }
-
-    [Fact]
-    public void Derive_IsContactable_FalseWhenNoPhoneNoWebsite()
-    {
-        var listings = new List<ParsedListing>
-        {
-            MakeListing("unreachable", "Unreachable Firm", "AB1 2CD", "london",
-                tier: "standard", phone: null, website: null,
-                source: "thesolicitordirectory.co.uk"),
-        };
-        var firm = _deriver.Derive(listings, MakeRun(new[] { "london" }))[0];
-
-        Assert.False(firm.IsContactable);
-        Assert.False(firm.HasWebsite);
-    }
-
     private static ParsedListing MakeListing(
         string slug, string name, string postcode, string location,
         double? rating = null, int? reviewCount = null,

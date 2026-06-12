@@ -62,10 +62,7 @@ public class FirmDeriver
                 .OrderByDescending(n => n.Length)
                 .First();
 
-            // --- Sales signals ---
             var website = firmListings.FirstOrDefault(l => l.Website is not null)?.Website;
-            var hasWebsite = website is not null;
-            var isContactable = hasWebsite || branches.Any(b => !string.IsNullOrWhiteSpace(b.Phone));
 
             firms.Add(new Firm
             {
@@ -79,9 +76,7 @@ public class FirmDeriver
                 IsNew = isNew,
                 TotalReviews = totalReviews,
                 AverageRating = averageRating,
-                LeadScore = leadScore,
-                HasWebsite = hasWebsite,
-                IsContactable = isContactable
+                LeadScore = leadScore
             });
         }
 

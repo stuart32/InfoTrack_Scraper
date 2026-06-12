@@ -19,12 +19,4 @@ public record Firm
     public int TotalReviews { get; init; }
     public double? AverageRating { get; init; }
     public double LeadScore { get; init; }
-
-    // --- Sales signals (derived; the "intelligence" layer) ---
-
-    /// <summary>True if the firm has a website (only solicitors.com full-tier listings carry one).</summary>
-    public bool HasWebsite { get; init; }
-
-    /// <summary>True if the firm can be reached: has a website or any branch with a phone.</summary>
-    public bool IsContactable { get; init; }
 }

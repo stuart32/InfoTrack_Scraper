@@ -14,8 +14,6 @@ public class ReportDeriver
         {
             TotalFirms = firms.Count,
             NewThisRun = firms.Count(f => f.IsNew),
-            ContactableCount = firms.Count(f => f.IsContactable),
-            MultiSourceCount = firms.Count(f => f.Sources.Count > 1),
             CityDensity = DeriveCityDensity(firms),
             RatingDistribution = DeriveRatingDistribution(firms),
             SourceBreakdown = DeriveSourceBreakdown(firms)

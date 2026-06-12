@@ -25,8 +25,6 @@ export interface Firm {
   totalReviews: number;
   averageRating: number | null;
   leadScore: number;
-  hasWebsite: boolean;
-  isContactable: boolean;
 }
 
 export interface CityDensity {
@@ -54,8 +52,6 @@ export interface FirmRank {
 export interface ProspectReport {
   totalFirms: number;
   newThisRun: number;
-  contactableCount: number;
-  multiSourceCount: number;
   cityDensity: CityDensity[];
   ratingDistribution: RatingBucket[];
   sourceBreakdown: SourceCount[];

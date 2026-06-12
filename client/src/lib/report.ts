@@ -99,8 +99,6 @@ export function deriveReport(firms: Firm[], cityFilter: Set<string> = new Set())
   return {
     totalFirms: firms.length,
     newThisRun: firms.filter((f) => f.isNew).length,
-    contactableCount: firms.filter((f) => f.isContactable).length,
-    multiSourceCount: firms.filter((f) => f.sources.length > 1).length,
     cityDensity,
     ratingDistribution,
     sourceBreakdown,
